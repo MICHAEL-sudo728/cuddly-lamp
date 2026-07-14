@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Name — Python Full-Stack Developer</title>
+<!--
+  ============================================================
+  HOW TO CUSTOMIZE THIS FILE
+  Search for these tokens and replace with your real info:
+    YOUR_NAME            -> your full name
+    YOUR_TAGLINE          -> one-line role/tagline
+    YOUR_BIO               -> 2-3 sentence bio
+    YOUR_EMAIL              -> email address
+    YOUR_GITHUB / YOUR_LINKEDIN / YOUR_RESUME -> links
+    PROJECT_1_* ... PROJECT_4_*                -> project details
+  Skills list is in the "Skills" section below — edit the
+  chip text and category groupings directly.
+  ============================================================
+-->
+<style>
+  :root{
+    --bg: #0b0d10;
+    --bg-alt: #101318;
+    --surface: #14171c;
+    --surface-2: #191d23;
+    --border: #262b33;
+    --text: #e8e6e1;
+    --text-dim: #8b929e;
+    --text-faint: #565d68;
+    --accent: #f2c14e;
+    --accent-dim: #8a6d2a;
+    --ok: #4b9b6e;
+    --mono: "IBM Plex Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+    --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body{
+    margin:0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: inherit; }
+
+  ::selection { background: var(--accent); color: #14171c; }
+
+  /* focus visibility */
+  a:focus-visible, button:focus-visible, .tab:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  }
+
+  .wrap{
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ---------- Nav ---------- */
+  nav{
+    position: sticky; top:0; z-index: 50;
+    background: rgba(11,13,16,0.85);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+  }
+  nav .wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    height: 64px;
+  }
+  .logo{
+    font-family: var(--mono);
+    font-size: 15px;
+    color: var(--text);
+    text-decoration:none;
+    letter-spacing: 0.02em;
+  }
+  .logo .tilde{ color: var(--accent); }
+  .navlinks{ display:flex; gap: 28px; list-style:none; margin:0; padding:0; }
+  .navlinks a{
+    font-family: var(--mono);
+    font-size: 13px;
+    text-decoration:none;
+    color: var(--text-dim);
+    transition: color .15s ease;
+  }
+  .navlinks a:hover{ color: var(--accent); }
+  @media (max-width: 640px){ .navlinks{ display:none; } }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    padding: 96px 0 80px;
+  }
+  .hero .wrap{ display:block; }
+
+  .terminal{
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px -20px rgba(0,0,0,0.6);
+  }
+  .terminal-bar{
+    display:flex; align-items:center; gap:8px;
+    padding: 10px 14px;
+    background: var(--surface-2);
+    border-bottom: 1px solid var(--border);
+  }
+  .dot{ width:10px; height:10px; border-radius:50%; }
+  .dot.r{ background:#ff5f56; }
+  .dot.y{ background:#ffbd2e; }
+  .dot.g{ background:#27c93f; }
+  .terminal-title{
+    margin-left: 8px;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--text-faint);
+  }
+  .terminal-body{
+    padding: 28px 28px 34px;
+    font-family: var(--mono);
+    font-size: 15px;
+  }
+  .line{ display:flex; gap:10px; margin-bottom: 6px; flex-wrap: wrap; }
+  .prompt{ color: var(--ok); flex-shrink:0; }
+  .cmd{ color: var(--text); }
+  .out{ color: var(--text-dim); margin: 4px 0 18px 0; }
+  .out .hi{ color: var(--accent); }
+  .cursor{
+    display:inline-block; width:8px; height:16px; background: var(--accent);
+    margin-left:4px; vertical-align: middle;
+    animation: blink 1s steps(1) infinite;
+  }
+  @keyframes blink{ 50% { opacity: 0; } }
+
+  .h1{
+    font-family: var(--mono);
+    font-size: clamp(28px, 5vw, 44px);
+    margin: 0 0 6px;
+    letter-spacing: -0.01em;
+  }
+  .h1 .accent{ color: var(--accent); }
+  .tagline{
+    color: var(--text-dim);
+    font-size: 17px;
+    margin: 0 0 22px;
+    max-width: 60ch;
+  }
+  .cta-row{ display:flex; gap:14px; flex-wrap:wrap; }
+  .btn{
+    font-family: var(--mono);
+    font-size: 13px;
+    padding: 10px 18px;
+    border-radius: 6px;
+    text-decoration:none;
+    border: 1px solid var(--border);
+    transition: border-color .15s ease, transform .15s ease, background .15s ease;
+    display:inline-flex; align-items:center; gap:8px;
+  }
+  .btn.primary{ background: var(--accent); color:#14171c; border-color: var(--accent); font-weight:600; }
+  .btn.primary:hover{ transform: translateY(-1px); }
+  .btn.ghost{ color: var(--text); }
+  .btn.ghost:hover{ border-color: var(--accent); color: var(--accent); }
+
+  /* ---------- Section shared ---------- */
+  section{ padding: 64px 0; border-top: 1px solid var(--border); }
+  .eyebrow{
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--accent);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin: 0 0 10px;
+  }
+  .sec-title{
+    font-size: 26px;
+    margin: 0 0 28px;
+    font-family: var(--sans);
+    font-weight: 700;
+  }
+
+  /* ---------- About ---------- */
+  .about-grid{
+    display:grid; grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .readme{
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 24px 28px;
+    font-size: 15.5px;
+    color: var(--text-dim);
+  }
+  .readme p{ margin: 0 0 14px; }
+  .readme p:last-child{ margin-bottom:0; }
+  .readme strong{ color: var(--text); }
+
+  /* ---------- Skills ---------- */
+  .skill-group{ margin-bottom: 22px; }
+  .skill-group h3{
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--text-faint);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin: 0 0 12px;
+    font-weight: 500;
+  }
+  .chips{ display:flex; flex-wrap:wrap; gap: 9px; }
+  .chip{
+    font-family: var(--mono);
+    font-size: 12.5px;
+    padding: 6px 12px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-dim);
+  }
+
+  /* ---------- Projects ---------- */
+  .projects{
+    display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+  }
+  .card{
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow:hidden;
+    display:flex; flex-direction:column;
+    transition: border-color .15s ease, transform .15s ease;
+  }
+  .card:hover{ border-color: var(--accent-dim); transform: translateY(-2px); }
+  .card-tab{
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--text-faint);
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface-2);
+    display:flex; justify-content:space-between;
+  }
+  .card-body{ padding: 18px 18px 20px; flex:1; display:flex; flex-direction:column; }
+  .card h3{ margin: 0 0 8px; font-size: 17px; }
+  .card p{ margin: 0 0 16px; color: var(--text-dim); font-size: 14px; flex:1; }
+  .card .tags{ display:flex; flex-wrap:wrap; gap:6px; margin-bottom: 16px; }
+  .card .tags span{
+    font-family: var(--mono); font-size: 11px; color: var(--accent);
+    background: rgba(242,193,78,0.08);
+    padding: 3px 8px; border-radius: 4px;
+  }
+  .card-links{ display:flex; gap:14px; }
+  .card-links a{
+    font-family: var(--mono); font-size: 12.5px; text-decoration:none;
+    color: var(--text-dim); border-bottom: 1px solid var(--border);
+    transition: color .15s ease, border-color .15s ease;
+  }
+  .card-links a:hover{ color: var(--accent); border-color: var(--accent); }
+
+  /* ---------- Contact ---------- */
+  .contact-box{
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 40px;
+    text-align:center;
+  }
+  .contact-box p{ color: var(--text-dim); margin: 0 0 24px; }
+  .contact-links{ display:flex; gap: 16px; justify-content:center; flex-wrap:wrap; }
+
+  footer{
+    padding: 28px 0 48px;
+    text-align:center;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--text-faint);
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#top" class="logo"><span class="tilde">~/</span>your-name</a>
+    <ul class="navlinks">
+      <li><a href="#about">about</a></li>
+      <li><a href="#skills">skills</a></li>
+      <li><a href="#projects">projects</a></li>
+      <li><a href="#contact">contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header id="top" class="hero">
+  <div class="wrap">
+    <div class="terminal">
+      <div class="terminal-bar">
+        <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+        <span class="terminal-title">zsh — 80×24</span>
+      </div>
+      <div class="terminal-body">
+        <div class="line"><span class="prompt">$</span><span class="cmd">whoami</span></div>
+        <div class="out"><span class="hi">YOUR_NAME</span></div>
+        <div class="line"><span class="prompt">$</span><span class="cmd">cat role.txt</span></div>
+        <div class="out">YOUR_TAGLINE<span class="cursor"></span></div>
+      </div>
+    </div>
+
+    <h1 class="h1" style="margin-top:32px;">Hi, I'm <span class="accent">Your Name</span>.</h1>
+    <p class="tagline">Your tagline goes here — e.g. "I design and ship full-stack Python applications, from Django/FastAPI backends to React frontends, with a focus on clean architecture and real-world reliability."</p>
+    <div class="cta-row">
+      <a class="btn primary" href="#projects">View Projects</a>
+      <a class="btn ghost" href="#YOUR_RESUME_LINK">Download Résumé</a>
+      <a class="btn ghost" href="mailto:YOUR_EMAIL">Get in Touch</a>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <p class="eyebrow">01 — About</p>
+    <h2 class="sec-title">README.md</h2>
+    <div class="readme">
+      <p><strong>Your bio, paragraph one.</strong> Who you are, how many years you've worked as a full-stack developer, and the kind of problems you like solving. Mention your primary language (Python) and your general engineering philosophy.</p>
+      <p>Second paragraph — what you're currently focused on: e.g. building scalable APIs, learning a new framework, or working on a specific type of product (fintech, tooling, e-commerce). Keep it specific and in your own voice.</p>
+      <p>Third paragraph (optional) — something personal: open source contributions, writing, mentoring, or interests outside of code.</p>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <p class="eyebrow">02 — Stack</p>
+    <h2 class="sec-title">Skills &amp; Tools</h2>
+
+    <div class="skill-group">
+      <h3>Languages</h3>
+      <div class="chips">
+        <span class="chip">Python</span>
+        <span class="chip">JavaScript</span>
+        <span class="chip">TypeScript</span>
+        <span class="chip">SQL</span>
+      </div>
+    </div>
+
+    <div class="skill-group">
+      <h3>Backend</h3>
+      <div class="chips">
+        <span class="chip">Django</span>
+        <span class="chip">FastAPI</span>
+        <span class="chip">Flask</span>
+        <span class="chip">REST / GraphQL</span>
+      </div>
+    </div>
+
+    <div class="skill-group">
+      <h3>Frontend</h3>
+      <div class="chips">
+        <span class="chip">React</span>
+        <span class="chip">Next.js</span>
+        <span class="chip">HTML / CSS</span>
+        <span class="chip">Tailwind</span>
+      </div>
+    </div>
+
+    <div class="skill-group">
+      <h3>Data &amp; Infra</h3>
+      <div class="chips">
+        <span class="chip">PostgreSQL</span>
+        <span class="chip">Redis</span>
+        <span class="chip">Docker</span>
+        <span class="chip">AWS</span>
+        <span class="chip">CI/CD</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <p class="eyebrow">03 — Work</p>
+    <h2 class="sec-title">Projects</h2>
+
+    <div class="projects">
+      <div class="card">
+        <div class="card-tab"><span>project_one.py</span><span>2025</span></div>
+        <div class="card-body">
+          <h3>PROJECT_1_NAME</h3>
+          <p>PROJECT_1_DESCRIPTION — one or two sentences on the problem it solves and your role in building it.</p>
+          <div class="tags"><span>Python</span><span>Django</span><span>PostgreSQL</span></div>
+          <div class="card-links">
+            <a href="#PROJECT_1_GITHUB">GitHub →</a>
+            <a href="#PROJECT_1_DEMO">Live demo →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-tab"><span>project_two.py</span><span>2025</span></div>
+        <div class="card-body">
+          <h3>PROJECT_2_NAME</h3>
+          <p>PROJECT_2_DESCRIPTION — what it does, the stack, and any interesting technical challenge you solved.</p>
+          <div class="tags"><span>FastAPI</span><span>React</span><span>Docker</span></div>
+          <div class="card-links">
+            <a href="#PROJECT_2_GITHUB">GitHub →</a>
+            <a href="#PROJECT_2_DEMO">Live demo →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-tab"><span>project_three.py</span><span>2024</span></div>
+        <div class="card-body">
+          <h3>PROJECT_3_NAME</h3>
+          <p>PROJECT_3_DESCRIPTION — outcome or impact, if you have numbers (users, performance gains, etc.), include them.</p>
+          <div class="tags"><span>Flask</span><span>Redis</span><span>AWS</span></div>
+          <div class="card-links">
+            <a href="#PROJECT_3_GITHUB">GitHub →</a>
+            <a href="#PROJECT_3_DEMO">Live demo →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-tab"><span>project_four.py</span><span>2024</span></div>
+        <div class="card-body">
+          <h3>PROJECT_4_NAME</h3>
+          <p>PROJECT_4_DESCRIPTION — swap this whole card out, or delete it if you only have three projects to show.</p>
+          <div class="tags"><span>Python</span><span>Next.js</span></div>
+          <div class="card-links">
+            <a href="#PROJECT_4_GITHUB">GitHub →</a>
+            <a href="#PROJECT_4_DEMO">Live demo →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <p class="eyebrow">04 — Contact</p>
+    <h2 class="sec-title">Let's work together</h2>
+    <div class="contact-box">
+      <p>Open to full-stack roles and freelance projects. Reach out any time.</p>
+      <div class="contact-links">
+        <a class="btn primary" href="mailto:YOUR_EMAIL">Email me</a>
+        <a class="btn ghost" href="#YOUR_GITHUB">GitHub</a>
+        <a class="btn ghost" href="#YOUR_LINKEDIN">LinkedIn</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  &copy; <span id="year"></span> Your Name. Built with Python &amp; care.
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
